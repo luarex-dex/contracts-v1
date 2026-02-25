@@ -1,0 +1,38 @@
+# [profile.default]
+# src = "src"
+# out = "out"
+# libs = ["lib"]
+# via_ir = true
+# optimizer = true
+# optimizer_runs = 100
+
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+via_ir = true
+optimizer = true
+optimizer_runs = 100
+
+# [profile.production]
+# via_ir = true
+# optimizer = true
+# optimizer_runs = 100
+
+
+[invariant]
+runs = 256
+depth = 500
+fail_on_revert = false
+
+[profile.ci]
+# CI profile inherits all defaults above
+# Referenced by .github/workflows/test.yml via FOUNDRY_PROFILE=ci
+
+[etherscan]
+arbitrum = { key = "${ETHERSCAN_API_KEY}", url = "https://api.etherscan.io/v2/api?chainid=42161" }
+arbitrum-sepolia = { key = "${ETHERSCAN_API_KEY}", url = "https://api.etherscan.io/v2/api?chainid=421614" }
+base = { key = "${ETHERSCAN_API_KEY}", url = "https://api.etherscan.io/v2/api?chainid=8453" }
+base-sepolia = { key = "${ETHERSCAN_API_KEY}", url = "https://api.etherscan.io/v2/api?chainid=84532" }
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
